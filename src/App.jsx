@@ -1,4 +1,9 @@
 import { useState, useEffect, useRef } from "react";
+import { 
+  Sun, Moon, MapPin, QrCode, BatteryCharging, RefreshCw, 
+  Map, CreditCard, BarChart3, ShieldCheck, Bell, Headset, 
+  Smartphone, Bot, User, Zap, MessageCircle, Camera, Send, Video 
+} from "lucide-react";
 
 // ─── Logo SVG (extracted from brand assets) ───────────────────────────────────
 const ZivvoLogo = ({ size = 40, className = "" }) => (
@@ -154,7 +159,7 @@ const Nav = ({ darkMode, setDarkMode }) => {
               border: "1px solid rgba(106,13,173,0.3)",
             }}
           >
-            {darkMode ? "☀️" : "🌙"}
+            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <a
             href="#"
@@ -394,25 +399,25 @@ const Hero = () => {
 const HowItWorks = ({ darkMode }) => {
   const steps = [
     {
-      icon: "📍",
+      icon: <MapPin size={36} />,
       title: "Stansiyani toping",
       desc: "Ilovada yaqin atrofdagi ZIVVO stansiyasini toping. 300+ joylarda mavjud: savdo markazlari, restoranlar, transport tugunlari.",
       color: "#6A0DAD",
     },
     {
-      icon: "⚡",
+      icon: <QrCode size={36} />,
       title: "QR ni skaner qiling",
       desc: "Stansiya ekranidagi QR kodni skanerlang yoki ilovadan powerbank raqamini kiriting. Bir soniyada tayyor.",
       color: "#54FB54",
     },
     {
-      icon: "🔋",
+      icon: <BatteryCharging size={36} />,
       title: "Zaryadlang",
       desc: "Powerbank oling, zaryadlang va ishing bilan shug'ullaning. Lightning, Type-C va Micro-USB kabellar kiritilgan.",
       color: "#6A0DAD",
     },
     {
-      icon: "🔄",
+      icon: <RefreshCw size={36} />,
       title: "Qaytaring",
       desc: "Istalgan ZIVVO stansiyasiga qaytaring — xuddi o'sha joyda bo'lishi shart emas. To'lov avtomatik hisoblanadi.",
       color: "#54FB54",
@@ -503,32 +508,32 @@ const HowItWorks = ({ darkMode }) => {
 const Features = ({ darkMode }) => {
   const feats = [
     {
-      icon: "🗺️",
+      icon: <Map size={24} />,
       title: "Qulay karta",
       desc: "Barcha stansiyalarni real vaqtda ko'ring. Navigatsiya va band/bo'sh holati.",
     },
     {
-      icon: "💳",
+      icon: <CreditCard size={24} />,
       title: "Onlayn to'lov",
       desc: "Payme, Click, Uzcard va boshqa to'lov tizimlari orqali tezkor hisob-kitob.",
     },
     {
-      icon: "📊",
+      icon: <BarChart3 size={24} />,
       title: "Shaffof narxlar",
       desc: "Yashirin to'lovlar yo'q. Har daqiqa uchun narx oldindan ko'rsatiladi.",
     },
     {
-      icon: "🛡️",
+      icon: <ShieldCheck size={24} />,
       title: "Kafolat",
       desc: "Har bir powerbank ishonchli va zararsiz. Sertifikatlangan qurilmalar.",
     },
     {
-      icon: "🔔",
+      icon: <Bell size={24} />,
       title: "Eslatmalar",
       desc: "Qaytarish vaqti yaqinlashganda ilova orqali xabar olasiz.",
     },
     {
-      icon: "🌐",
+      icon: <Headset size={24} />,
       title: "24/7 qo'llab-quvvatlash",
       desc: "Savollar uchun bizda chat bot va inson operator har doim tayyor.",
     },
@@ -901,9 +906,9 @@ const MapSection = ({ darkMode }) => {
                   <div className="flex items-center gap-3">
                     <div
                       className="w-9 h-9 rounded-xl flex items-center justify-center"
-                      style={{ background: "rgba(106,13,173,0.1)" }}
+                      style={{ background: "rgba(106,13,173,0.1)", color: "#6A0DAD" }}
                     >
-                      <span className="text-sm">📍</span>
+                      <MapPin size={18} />
                     </div>
                     <div>
                       <div
@@ -1049,8 +1054,8 @@ const AppDownload = ({ darkMode }) => (
           </p>
           <div className="flex flex-wrap gap-4">
             {[
-              { store: "App Store", icon: "🍎", sub: "iOS uchun" },
-              { store: "Google Play", icon: "🤖", sub: "Android uchun" },
+              { store: "App Store", icon: <Smartphone size={24} />, sub: "iOS uchun" },
+              { store: "Google Play", icon: <Bot size={24} />, sub: "Android uchun" },
             ].map((s) => (
               <a
                 key={s.store}
@@ -1072,7 +1077,7 @@ const AppDownload = ({ darkMode }) => (
           </div>
           <div className="flex items-center gap-4 mt-8">
             <div className="flex -space-x-3">
-              {["🧑", "👩", "🧔", "👧"].map((e, i) => (
+              {[1, 2, 3, 4].map((e, i) => (
                 <div
                   key={i}
                   className="w-9 h-9 rounded-full flex items-center justify-center text-lg border-2 border-[#1a0035]"
@@ -1080,7 +1085,7 @@ const AppDownload = ({ darkMode }) => (
                     background: `hsl(${270 + i * 20}, 70%, ${30 + i * 5}%)`,
                   }}
                 >
-                  {e}
+                  {<User size={18} color="white" />}
                 </div>
               ))}
             </div>
@@ -1111,7 +1116,7 @@ const AppDownload = ({ darkMode }) => (
                 <div className="flex items-center justify-between mb-6">
                   <ZivvoWordmark />
                   <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">
-                    👤
+                    <User size={16} color="white" />
                   </div>
                 </div>
                 {/* Map area */}
@@ -1315,7 +1320,9 @@ const CTA = () => (
       }}
     />
     <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-      <div className="text-6xl mb-6">⚡</div>
+      <div className="flex justify-center mb-6 text-[#1a0035]">
+        <Zap size={64} fill="currentColor" />
+      </div>
       <h2
         className="text-4xl md:text-6xl font-black text-[#1a0035] mb-4"
         style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
@@ -1366,7 +1373,7 @@ const Footer = ({ darkMode }) => (
             O'zbekistondagi eng katta powerbank ijarasi tarmog'i.
           </p>
           <div className="flex gap-3 mt-5">
-            {["📘", "📸", "✈️", "🎥"].map((i, idx) => (
+            {[<MessageCircle size={18} />, <Camera size={18} />, <Send size={18} />, <Video size={18} />].map((icon, idx) => (
               <a
                 key={idx}
                 href="#"
@@ -1376,7 +1383,7 @@ const Footer = ({ darkMode }) => (
                   border: "1px solid rgba(255,255,255,0.12)",
                 }}
               >
-                {i}
+                {icon}
               </a>
             ))}
           </div>
