@@ -33,15 +33,17 @@ const ZivvoLogo = ({ size = 40, className = "" }) => (
 
 const ZivvoWordmark = ({ dark = false }) => (
   <div className="flex items-center gap-2.5">
-    <div className="relative">
+    <div
+      className="relative flex items-center justify-center w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm"
+      style={{ background: "#6A0DAD" }}
+    >
       <svg
-        width="36"
-        height="36"
+        width="22"
+        height="22"
         viewBox="0 0 200 200"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect width="200" height="200" rx="36" fill="#6A0DAD" />
         <path
           d="M110 25 C80 25 68 43 68 72 C68 93 76 107 96 111 L99 98 C93 96 89 92 87 85 L81 87 L86 76 L87 74 C86 71 86 68 86 65 C86 47 92 39 100 38 Z M118 27 L115 40 C121 42 126 46 129 53 L136 50 L131 61 L130 63 C131 66 131 69 131 72 C131 91 126 100 113 102 L110 115 C111 115 111 115 112 115 C140 115 148 100 148 72 C148 51 140 37 118 27 Z"
           fill="white"
@@ -53,10 +55,11 @@ const ZivvoWordmark = ({ dark = false }) => (
       </svg>
     </div>
     <span
-      className={`text-2xl font-black tracking-tight ${dark ? "text-gray-900" : "text-white"}`}
+      className={`text-[26px] font-black tracking-widest leading-none flex items-center ${dark ? "text-gray-900" : "text-white"}`}
       style={{
         fontFamily: "'Bebas Neue', 'Impact', sans-serif",
         letterSpacing: "0.08em",
+        marginTop: "4px"
       }}
     >
       ZIVVO
