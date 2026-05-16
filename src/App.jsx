@@ -91,6 +91,7 @@ const Nav = ({ darkMode, setDarkMode }) => {
   const { t, lang, setLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20);
@@ -127,17 +128,40 @@ const Nav = ({ darkMode, setDarkMode }) => {
           ))}
         </ul>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 rounded-full px-2 py-1.5 transition-all" style={{ background: "rgba(106,13,173,0.15)", border: "1px solid rgba(106,13,173,0.3)" }}>
-            <Globe size={14} className={scrolled && !darkMode ? "text-gray-700" : "text-white/80"} />
-            <select 
-              value={lang} 
-              onChange={(e) => setLang(e.target.value)}
-              className={`bg-transparent outline-none text-xs font-bold appearance-none cursor-pointer uppercase ${scrolled && !darkMode ? "text-gray-700" : "text-white/80"}`}
+          <div className="relative">
+            <button 
+              onClick={() => setLangOpen(!langOpen)}
+              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-all" 
+              style={{ background: "rgba(106,13,173,0.15)", border: "1px solid rgba(106,13,173,0.3)" }}
             >
-              <option value="uz" className="text-black">UZ</option>
-              <option value="ru" className="text-black">RU</option>
-              <option value="en" className="text-black">EN</option>
-            </select>
+              <Globe size={14} className={scrolled && !darkMode ? "text-gray-700" : "text-white/80"} />
+              <span className={`text-xs font-bold uppercase ${scrolled && !darkMode ? "text-gray-700" : "text-white/80"}`}>
+                {lang}
+              </span>
+            </button>
+            
+            {langOpen && (
+              <>
+                <div className="fixed inset-0 z-40" onClick={() => setLangOpen(false)} />
+                <div 
+                  className="absolute top-full right-0 mt-2 py-2 rounded-xl shadow-xl w-32 z-50 border overflow-hidden backdrop-blur-xl"
+                  style={{
+                    background: darkMode ? "rgba(26,10,46,0.95)" : "rgba(255,255,255,0.95)",
+                    borderColor: darkMode ? "rgba(255,255,255,0.1)" : "rgba(106,13,173,0.1)",
+                  }}
+                >
+                  {['uz', 'ru', 'en'].map(l => (
+                    <button
+                      key={l}
+                      onClick={() => { setLang(l); setLangOpen(false); }}
+                      className={`w-full text-left px-4 py-2.5 text-sm font-bold transition-colors ${lang === l ? "text-[#6A0DAD] bg-black/5 dark:bg-white/5" : darkMode ? "text-white/80 hover:bg-white/5" : "text-gray-700 hover:bg-black/5"}`}
+                    >
+                      {l === 'uz' ? "O'zbek" : l === 'ru' ? 'Русский' : 'English'}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
           <button
             onClick={() => setDarkMode(!darkMode)}
