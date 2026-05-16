@@ -4,55 +4,23 @@ import {
   Map, CreditCard, BarChart3, ShieldCheck, Bell, Headset, 
   Smartphone, Bot, User, Zap, MessageCircle, Camera, Send, Video 
 } from "lucide-react";
+import logo from "./assets/logo.png";
 
 // ─── Logo SVG (extracted from brand assets) ───────────────────────────────────
 const ZivvoLogo = ({ size = 40, className = "" }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 200 200"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-  >
-    <rect width="200" height="200" rx="40" fill="#6A0DAD" />
-    <path
-      d="M128 30L136 14H135C103 14 93 30 93 60C93 83 101 97 122 101L126 84C119 82 115 78 112 70L105 72L111 59L112 57C111 54 111 51 111 48C111 28 118 19 128 18ZM146 16L142 33C149 35 155 39 158 46L167 43L161 55L160 58C161 61 161 64 161 68C161 89 155 99 141 101L137 118C138 118 139 118 140 118C172 118 182 101 182 68C182 44 173 29 146 16Z"
-      fill="#6A0DAD"
-    />
-    <path
-      d="M163 47L131 112L123 128L113 148L118 128L122 111L131 73L108 79L131 30L139 13L150 -8L147 13L143 30L136 60L163 47Z"
-      fill="#54FB54"
-    />
-    <path
-      d="M128 30L136 14H135C103 14 93 30 93 60C93 83 101 97 122 101L126 84C119 82 115 78 112 70L105 72L111 59L112 57C111 54 111 51 111 48C111 28 118 19 128 18ZM146 16L142 33C149 35 155 39 158 46L167 43L161 55L160 58C161 61 161 64 161 68C161 89 155 99 141 101L137 118C138 118 139 118 140 118C172 118 182 101 182 68C182 44 173 29 146 16Z"
-      fill="white"
-    />
-  </svg>
+  <img 
+    src={logo} 
+    alt="Zivvo Logo" 
+    width={size} 
+    height={size} 
+    className={`object-contain rounded-2xl ${className}`} 
+  />
 );
 
 const ZivvoWordmark = ({ dark = false }) => (
   <div className="flex items-center gap-2.5">
-    <div
-      className="relative flex items-center justify-center w-8 h-8 rounded-lg overflow-hidden shrink-0 shadow-sm"
-      style={{ background: "#6A0DAD" }}
-    >
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 200 200"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M110 25 C80 25 68 43 68 72 C68 93 76 107 96 111 L99 98 C93 96 89 92 87 85 L81 87 L86 76 L87 74 C86 71 86 68 86 65 C86 47 92 39 100 38 Z M118 27 L115 40 C121 42 126 46 129 53 L136 50 L131 61 L130 63 C131 66 131 69 131 72 C131 91 126 100 113 102 L110 115 C111 115 111 115 112 115 C140 115 148 100 148 72 C148 51 140 37 118 27 Z"
-          fill="white"
-        />
-        <path
-          d="M133 54 L107 107 L100 121 L92 138 L96 121 L99 107 L107 73 L88 78 L107 37 L114 23 L123 5 L120 23 L117 37 L111 65 Z"
-          fill="#54FB54"
-        />
-      </svg>
+    <div className="relative flex items-center justify-center w-8 h-8 shrink-0 shadow-sm">
+      <img src={logo} alt="Zivvo" className="w-full h-full object-contain rounded-lg" />
     </div>
     <span
       className={`text-[26px] font-black tracking-widest leading-none flex items-center ${dark ? "text-gray-900" : "text-white"}`}
