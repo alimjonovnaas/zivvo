@@ -1,10 +1,14 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, createContext, useContext } from "react";
 import { 
   Sun, Moon, MapPin, QrCode, BatteryCharging, RefreshCw, 
   Map, CreditCard, BarChart3, ShieldCheck, Bell, Headset, 
-  Smartphone, Bot, User, Zap, MessageCircle, Camera, Send, Video 
+  Smartphone, Bot, User, Zap, MessageCircle, Camera, Send, Video, Globe
 } from "lucide-react";
 import logo from "./assets/logo.png";
+import { translations } from "./i18n";
+
+export const LangContext = createContext();
+export const useLang = () => useContext(LangContext);
 
 // ─── Logo SVG (extracted from brand assets) ───────────────────────────────────
 const ZivvoLogo = ({ size = 40, className = "" }) => (
@@ -84,6 +88,7 @@ const Orb = ({ style, color }) => (
 
 // ─── Nav ──────────────────────────────────────────────────────────────────────
 const Nav = ({ darkMode, setDarkMode }) => {
+  const { t, lang, setLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -93,7 +98,7 @@ const Nav = ({ darkMode, setDarkMode }) => {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const links = ["Qanday ishlaydi", "Imtiyozlar", "Stansiyalar", "Aloqa"];
+  const links = t.nav.links;
 
   return (
     <nav
@@ -122,6 +127,18 @@ const Nav = ({ darkMode, setDarkMode }) => {
           ))}
         </ul>
         <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 rounded-full px-2 py-1.5 transition-all" style={{ background: "rgba(106,13,173,0.15)", border: "1px solid rgba(106,13,173,0.3)" }}>
+            <Globe size={14} className={scrolled && !darkMode ? "text-gray-700" : "text-white/80"} />
+            <select 
+              value={lang} 
+              onChange={(e) => setLang(e.target.value)}
+              className={`bg-transparent outline-none text-xs font-bold appearance-none cursor-pointer uppercase ${scrolled && !darkMode ? "text-gray-700" : "text-white/80"}`}
+            >
+              <option value="uz" className="text-black">UZ</option>
+              <option value="ru" className="text-black">RU</option>
+              <option value="en" className="text-black">EN</option>
+            </select>
+          </div>
           <button
             onClick={() => setDarkMode(!darkMode)}
             className="w-9 h-9 rounded-full flex items-center justify-center transition-all"
@@ -141,7 +158,7 @@ const Nav = ({ darkMode, setDarkMode }) => {
               boxShadow: "0 0 20px rgba(84,251,84,0.4)",
             }}
           >
-            Ilovani yuklab olish
+            {t.nav.download}
           </a>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
@@ -177,7 +194,7 @@ const Nav = ({ darkMode, setDarkMode }) => {
             className="mt-4 flex items-center justify-center gap-2 px-5 py-3 rounded-full font-bold text-sm"
             style={{ background: "#54FB54", color: "#1a0035" }}
           >
-            Ilovani yuklab olish
+            {t.nav.download}
           </a>
         </div>
       )}
@@ -187,6 +204,7 @@ const Nav = ({ darkMode, setDarkMode }) => {
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 const Hero = () => {
+  const { t } = useLang();
   const [pulse, setPulse] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setPulse((p) => p + 1), 3000);
@@ -253,9 +271,9 @@ const Hero = () => {
           }}
         >
           <span className="w-2 h-2 rounded-full bg-[#54FB54] animate-pulse" />
-          Hozir{" "}
+          {t.hero.status}{" "}
           <span className="text-white/60 font-normal">
-            300+ stansiya ishlayapti
+            {t.hero.stationsInfo}
           </span>
         </div>
 
@@ -267,7 +285,7 @@ const Hero = () => {
             letterSpacing: "0.02em",
           }}
         >
-          <span className="block">ENERGIYA</span>
+          <span className="block">{t.hero.title1}</span>
           <span
             className="block"
             style={{
@@ -276,20 +294,19 @@ const Hero = () => {
               filter: "drop-shadow(0 0 20px rgba(84,251,84,0.5))",
             }}
           >
-            HAMMA YERDA
+            {t.hero.title2}
           </span>
           <span
             className="block text-3xl md:text-5xl lg:text-6xl font-bold mt-2"
             style={{ color: "#54FB54" }}
           >
-            SIZ UCHUN
+            {t.hero.title3}
           </span>
         </h1>
 
         <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-12 leading-relaxed">
-          Zaryadlash kerakmi? Stansiyadan powerbank oling, ishlating va
-          qaytaring.
-          <strong className="text-white/90"> Qulay, tez va arzon.</strong>
+          {t.hero.subtitle}
+          <strong className="text-white/90">{t.hero.subtitleHighlight}</strong>
         </p>
 
         {/* CTAs */}
@@ -307,7 +324,7 @@ const Hero = () => {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" />
             </svg>
-            Ilovani yuklab olish
+            {t.hero.download}
           </a>
           <a
             href="#"
@@ -318,7 +335,7 @@ const Hero = () => {
               backdropFilter: "blur(10px)",
             }}
           >
-            Qanday ishlashini ko'rish
+            {t.hero.howItWorks}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M8 5v14l11-7z" />
             </svg>
@@ -328,9 +345,9 @@ const Hero = () => {
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto">
           {[
-            { n: 300, s: "+", label: "Stansiyalar" },
-            { n: 50000, s: "+", label: "Foydalanuvchilar" },
-            { n: 99, s: "%", label: "Ishonchlilik" },
+            { n: 300, s: t.hero.stats[0].suffix, label: t.hero.stats[0].label },
+            { n: 50000, s: t.hero.stats[1].suffix, label: t.hero.stats[1].label },
+            { n: 99, s: t.hero.stats[2].suffix, label: t.hero.stats[2].label },
           ].map(({ n, s, label }) => (
             <div key={label} className="text-center">
               <div
@@ -350,7 +367,7 @@ const Hero = () => {
       {/* Scroll hint */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce opacity-50">
         <span className="text-xs text-white/50 tracking-widest uppercase">
-          Pastga
+          {t.hero.down}
         </span>
         <div className="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center pt-1.5">
           <div className="w-1 h-2 rounded-full bg-white/50 animate-pulse" />
@@ -368,29 +385,30 @@ const Hero = () => {
 
 // ─── How It Works ─────────────────────────────────────────────────────────────
 const HowItWorks = ({ darkMode }) => {
+  const { t } = useLang();
   const steps = [
     {
       icon: <MapPin size={36} />,
-      title: "Stansiyani toping",
-      desc: "Ilovada yaqin atrofdagi ZIVVO stansiyasini toping. 300+ joylarda mavjud: savdo markazlari, restoranlar, transport tugunlari.",
+      title: t.howItWorks.steps[0].title,
+      desc: t.howItWorks.steps[0].desc,
       color: "#6A0DAD",
     },
     {
       icon: <QrCode size={36} />,
-      title: "QR ni skaner qiling",
-      desc: "Stansiya ekranidagi QR kodni skanerlang yoki ilovadan powerbank raqamini kiriting. Bir soniyada tayyor.",
+      title: t.howItWorks.steps[1].title,
+      desc: t.howItWorks.steps[1].desc,
       color: "#54FB54",
     },
     {
       icon: <BatteryCharging size={36} />,
-      title: "Zaryadlang",
-      desc: "Powerbank oling, zaryadlang va ishing bilan shug'ullaning. Lightning, Type-C va Micro-USB kabellar kiritilgan.",
+      title: t.howItWorks.steps[2].title,
+      desc: t.howItWorks.steps[2].desc,
       color: "#6A0DAD",
     },
     {
       icon: <RefreshCw size={36} />,
-      title: "Qaytaring",
-      desc: "Istalgan ZIVVO stansiyasiga qaytaring — xuddi o'sha joyda bo'lishi shart emas. To'lov avtomatik hisoblanadi.",
+      title: t.howItWorks.steps[3].title,
+      desc: t.howItWorks.steps[3].desc,
       color: "#54FB54",
     },
   ];
@@ -410,18 +428,18 @@ const HowItWorks = ({ darkMode }) => {
               border: "1px solid rgba(106,13,173,0.2)",
             }}
           >
-            Jarayon
+            {t.howItWorks.badge}
           </span>
           <h2
             className={`text-4xl md:text-6xl font-black mt-4 mb-4 ${darkMode ? "text-white" : "text-gray-900"}`}
             style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
           >
-            4 ODDIY QADAM
+            {t.howItWorks.title}
           </h2>
           <p
             className={`text-lg ${darkMode ? "text-gray-400" : "text-gray-500"} max-w-xl mx-auto`}
           >
-            Ro'yxatdan o'tishdan zaryadlashgacha — 30 soniyadan kam vaqt.
+            {t.howItWorks.subtitle}
           </p>
         </div>
 
@@ -477,36 +495,37 @@ const HowItWorks = ({ darkMode }) => {
 
 // ─── Features ─────────────────────────────────────────────────────────────────
 const Features = ({ darkMode }) => {
+  const { t } = useLang();
   const feats = [
     {
       icon: <Map size={24} />,
-      title: "Qulay karta",
-      desc: "Barcha stansiyalarni real vaqtda ko'ring. Navigatsiya va band/bo'sh holati.",
+      title: t.features.items[0].title,
+      desc: t.features.items[0].desc,
     },
     {
       icon: <CreditCard size={24} />,
-      title: "Onlayn to'lov",
-      desc: "Payme, Click, Uzcard va boshqa to'lov tizimlari orqali tezkor hisob-kitob.",
+      title: t.features.items[1].title,
+      desc: t.features.items[1].desc,
     },
     {
       icon: <BarChart3 size={24} />,
-      title: "Shaffof narxlar",
-      desc: "Yashirin to'lovlar yo'q. Har daqiqa uchun narx oldindan ko'rsatiladi.",
+      title: t.features.items[2].title,
+      desc: t.features.items[2].desc,
     },
     {
       icon: <ShieldCheck size={24} />,
-      title: "Kafolat",
-      desc: "Har bir powerbank ishonchli va zararsiz. Sertifikatlangan qurilmalar.",
+      title: t.features.items[3].title,
+      desc: t.features.items[3].desc,
     },
     {
       icon: <Bell size={24} />,
-      title: "Eslatmalar",
-      desc: "Qaytarish vaqti yaqinlashganda ilova orqali xabar olasiz.",
+      title: t.features.items[4].title,
+      desc: t.features.items[4].desc,
     },
     {
       icon: <Headset size={24} />,
-      title: "24/7 qo'llab-quvvatlash",
-      desc: "Savollar uchun bizda chat bot va inson operator har doim tayyor.",
+      title: t.features.items[5].title,
+      desc: t.features.items[5].desc,
     },
   ];
 
@@ -525,21 +544,20 @@ const Features = ({ darkMode }) => {
                 border: "1px solid rgba(84,251,84,0.3)",
               }}
             >
-              Imtiyozlar
+              {t.features.badge}
             </span>
             <h2
               className={`text-4xl md:text-5xl font-black mt-4 mb-6 ${darkMode ? "text-white" : "text-gray-900"}`}
               style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
             >
-              NIMA UCHUN
+              {t.features.title1}
               <br />
-              <span style={{ color: "#6A0DAD" }}>ZIVVO?</span>
+              <span style={{ color: "#6A0DAD" }}>{t.features.title2}</span>
             </h2>
             <p
               className={`text-lg leading-relaxed mb-8 ${darkMode ? "text-gray-400" : "text-gray-600"}`}
             >
-              O'zbekistondagi eng keng tarmoqli powerbank ijarasi xizmati.
-              Shahar bo'ylab istalgan joyda quvvat oling.
+              {t.features.subtitle}
             </p>
             <a
               href="#"
@@ -550,7 +568,7 @@ const Features = ({ darkMode }) => {
                 boxShadow: "0 8px 30px rgba(106,13,173,0.35)",
               }}
             >
-              Batafsil
+              {t.features.more}
               <svg
                 width="14"
                 height="14"
@@ -598,7 +616,9 @@ const Features = ({ darkMode }) => {
 };
 
 // ─── Stats Banner ─────────────────────────────────────────────────────────────
-const StatsBanner = () => (
+const StatsBanner = () => {
+  const { t } = useLang();
+  return (
   <section
     className="py-20 relative overflow-hidden"
     style={{
@@ -624,21 +644,21 @@ const StatsBanner = () => (
           {
             n: 300,
             s: "+",
-            label: "Stansiyalar",
-            sub: "Toshkent va viloyatlarda",
+            label: "{t.statsBanner[0].label}",
+            sub: "{t.statsBanner[0].sub}",
           },
           {
             n: 50000,
             s: "+",
-            label: "Foydalanuvchilar",
-            sub: "Ro'yxatdan o'tgan",
+            label: "{t.statsBanner[1].label}",
+            sub: "{t.statsBanner[1].sub}",
           },
-          { n: 5000, s: "+", label: "Powerbank", sub: "Aktiv parki" },
+          { n: 5000, s: "+", label: "{t.statsBanner[2].label}", sub: "{t.statsBanner[2].sub}" },
           {
             n: 24,
             s: "/7",
-            label: "Qo'llab-quvvatlash",
-            sub: "Har doim tayyor",
+            label: "{t.statsBanner[3].label}",
+            sub: "{t.statsBanner[3].sub}",
           },
         ].map(({ n, s, label, sub }) => (
           <div key={label} className="group">
@@ -660,50 +680,35 @@ const StatsBanner = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ─── Pricing ──────────────────────────────────────────────────────────────────
 const Pricing = ({ darkMode }) => {
+  const { t } = useLang();
   const plans = [
     {
-      name: "Standart",
+      name: t.pricing.plans[0].name,
       price: "500",
-      unit: "soum/soat",
+      unit: t.pricing.plans[0].unit,
       color: "#6A0DAD",
-      features: [
-        "Har qanday stansiyada",
-        "3 ta kabel kiritilgan",
-        "Minimal depozit 5 000 soum",
-        "Ilovada kuzatish",
-      ],
+      features: t.pricing.plans[0].features,
       popular: false,
     },
     {
-      name: "Pro Abonement",
+      name: t.pricing.plans[1].name,
       price: "29 900",
-      unit: "soum/oy",
+      unit: t.pricing.plans[1].unit,
       color: "#54FB54",
-      features: [
-        "Cheksiz zaryadlash",
-        "Prioritet stansiyalar",
-        "Maxsus chegirmalar",
-        "VIP qo'llab-quvvatlash",
-        "Bepul yetkazish",
-      ],
+      features: t.pricing.plans[1].features,
       popular: true,
     },
     {
-      name: "Korporativ",
-      price: "Ariza",
-      unit: "muzokarali",
+      name: t.pricing.plans[2].name,
+      price: t.pricing.plans[2].price,
+      unit: t.pricing.plans[2].unit,
       color: "#6A0DAD",
-      features: [
-        "Ko'p foydalanuvchilar",
-        "Korporativ hisob-kitob",
-        "Maxsus joylashuv",
-        "Hisobot paneli",
-        "Shaxsiy menejer",
-      ],
+      features: t.pricing.plans[2].features,
       popular: false,
     },
   ];
@@ -723,13 +728,13 @@ const Pricing = ({ darkMode }) => {
               border: "1px solid rgba(106,13,173,0.2)",
             }}
           >
-            Narxlar
+            {t.pricing.badge}
           </span>
           <h2
             className={`text-4xl md:text-6xl font-black mt-4 ${darkMode ? "text-white" : "text-gray-900"}`}
             style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
           >
-            QULAY NARXLAR
+            {t.pricing.title}
           </h2>
         </div>
 
@@ -757,7 +762,7 @@ const Pricing = ({ darkMode }) => {
                   className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-black"
                   style={{ background: "#54FB54", color: "#1a0035" }}
                 >
-                  MASHHUR
+                  {t.pricing.popular}
                 </div>
               )}
               <div
@@ -815,7 +820,7 @@ const Pricing = ({ darkMode }) => {
                   color: p.popular ? "#1a0035" : "white",
                 }}
               >
-                Boshlash
+                {t.pricing.start}
               </a>
             </div>
           ))}
@@ -827,12 +832,13 @@ const Pricing = ({ darkMode }) => {
 
 // ─── Map Section ──────────────────────────────────────────────────────────────
 const MapSection = ({ darkMode }) => {
+  const { t } = useLang();
   const locations = [
-    { name: "Yunusobod savdo markazi", type: "Savdo markazi", slots: 8 },
-    { name: "Navoiy metro", type: "Metro", slots: 3 },
-    { name: "Toshkent shahar markazi", type: "Maydoni", slots: 12 },
-    { name: "Olmazor Avia mall", type: "Savdo markazi", slots: 6 },
-    { name: "Mirzo Ulugbek TRT", type: "Transport", slots: 5 },
+    { name: t.map.locations[0].name, type: t.map.locations[0].type, slots: 8 },
+    { name: t.map.locations[1].name, type: t.map.locations[1].type, slots: 3 },
+    { name: t.map.locations[2].name, type: t.map.locations[2].type, slots: 12 },
+    { name: t.map.locations[3].name, type: t.map.locations[3].type, slots: 6 },
+    { name: t.map.locations[4].name, type: t.map.locations[4].type, slots: 5 },
   ];
 
   return (
@@ -848,21 +854,20 @@ const MapSection = ({ darkMode }) => {
                 border: "1px solid rgba(106,13,173,0.2)",
               }}
             >
-              Stansiyalar
+              {t.statsBanner[0].label}
             </span>
             <h2
               className={`text-4xl md:text-5xl font-black mt-4 mb-6 ${darkMode ? "text-white" : "text-gray-900"}`}
               style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
             >
-              HAMMA JOYDA
+              {t.map.title1}
               <br />
-              <span style={{ color: "#6A0DAD" }}>TOPASIZ</span>
+              <span style={{ color: "#6A0DAD" }}>{t.map.title2}</span>
             </h2>
             <p
               className={`text-base leading-relaxed mb-8 ${darkMode ? "text-gray-400" : "text-gray-600"}`}
             >
-              Metro, savdo markazlari, restoranlar, aeroportlar va ko'chada —
-              ZIVVO stansiyalari har qadamda.
+              {t.map.subtitle}
             </p>
             <div className="space-y-3">
               {locations.map((l, i) => (
@@ -897,7 +902,7 @@ const MapSection = ({ darkMode }) => {
                   <div className="flex items-center gap-1.5">
                     <div className="w-2 h-2 rounded-full bg-[#54FB54]" />
                     <span className="text-xs font-bold text-[#54FB54]">
-                      {l.slots} bo'sh
+                      {l.slots} {t.map.empty}
                     </span>
                   </div>
                 </div>
@@ -972,7 +977,7 @@ const MapSection = ({ darkMode }) => {
                 color: "#54FB54",
               }}
             >
-              300+ stansiya
+              {t.map.stationsText}
             </div>
           </div>
         </div>
@@ -982,7 +987,9 @@ const MapSection = ({ darkMode }) => {
 };
 
 // ─── App Download ─────────────────────────────────────────────────────────────
-const AppDownload = ({ darkMode }) => (
+const AppDownload = ({ darkMode }) => {
+  const { t } = useLang();
+  return (
   <section
     className="py-24 relative overflow-hidden"
     style={{
@@ -1009,24 +1016,23 @@ const AppDownload = ({ darkMode }) => (
               border: "1px solid rgba(84,251,84,0.3)",
             }}
           >
-            Ilova
+            {t.app.badge}
           </span>
           <h2
             className="text-4xl md:text-6xl font-black text-white mt-4 mb-6"
             style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
           >
-            ILOVANI YUKLAB
+            {t.app.title1}
             <br />
-            <span style={{ color: "#54FB54" }}>OLISH BEPUL</span>
+            <span style={{ color: "#54FB54" }}>{t.app.title2}</span>
           </h2>
           <p className="text-lg text-white/60 mb-10 leading-relaxed max-w-lg">
-            iOS va Android uchun mavjud. Ilova orqali yaqin stansiyani toping,
-            powerbank oling va to'lovni boshqaring.
+            {t.app.subtitle}
           </p>
           <div className="flex flex-wrap gap-4">
             {[
-              { store: "App Store", icon: <Smartphone size={24} />, sub: "iOS uchun" },
-              { store: "Google Play", icon: <Bot size={24} />, sub: "Android uchun" },
+              { store: "App Store", icon: <Smartphone size={24} />, sub: t.app.ios },
+              { store: "Google Play", icon: <Bot size={24} />, sub: t.app.android },
             ].map((s) => (
               <a
                 key={s.store}
@@ -1062,9 +1068,9 @@ const AppDownload = ({ darkMode }) => (
             </div>
             <div>
               <div className="text-white font-bold text-sm">
-                50 000+ foydalanuvchi
+                {t.app.users}
               </div>
-              <div className="text-white/40 text-xs">★★★★★ 4.8 reyting</div>
+              <div className="text-white/40 text-xs">{t.app.rating}</div>
             </div>
           </div>
         </div>
@@ -1129,7 +1135,7 @@ const AppDownload = ({ darkMode }) => (
                       color: "#54FB54",
                     }}
                   >
-                    3 yaqin
+                    {t.app.nearest}
                   </div>
                 </div>
                 {/* Station cards */}
@@ -1145,7 +1151,7 @@ const AppDownload = ({ darkMode }) => (
                     <div>
                       <div className="text-white text-xs font-bold">{name}</div>
                       <div className="text-white/40 text-xs">
-                        {i === 0 ? "320m" : "650m"} uzoqlikda
+                        {i === 0 ? t.app.distance1 : t.app.distance2}
                       </div>
                     </div>
                     <div
@@ -1155,7 +1161,7 @@ const AppDownload = ({ darkMode }) => (
                         color: "#54FB54",
                       }}
                     >
-                      Bo'sh
+                      {t.app.empty}
                     </div>
                   </div>
                 ))}
@@ -1163,7 +1169,7 @@ const AppDownload = ({ darkMode }) => (
                   className="mt-4 w-full py-3 rounded-2xl text-center font-black text-sm"
                   style={{ background: "#54FB54", color: "#1a0035" }}
                 >
-                  Yaqin stansiya
+                  {t.app.nearStation}
                 </div>
               </div>
             </div>
@@ -1177,31 +1183,33 @@ const AppDownload = ({ darkMode }) => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ─── FAQ ──────────────────────────────────────────────────────────────────────
 const FAQ = ({ darkMode }) => {
+  const { t } = useLang();
   const [open, setOpen] = useState(null);
   const faqs = [
     {
       q: "ZIVVO qanday ishlaydi?",
-      a: "Ilovani yuklab oling yoki Telegram botimizga murojaat qiling. Yaqin stansiyani toping, QR kodni skanerlang va powerbank oling. Ishlatib bo'lgach, istalgan stansiyaga qaytaring.",
+      a: "{t.app.badge}ni yuklab oling yoki {t.cta.bot}imizga murojaat qiling. {t.app.nearStation}ni toping, QR kodni skanerlang va powerbank oling. Ishlatib bo'lgach, istalgan stansiyaga qaytaring.",
     },
     {
       q: "Depozit qancha?",
-      a: "Minimal depozit 5 000 soum. Powerbank qaytarilgandan so'ng foydalanilgan vaqt uchun to'lov hisoblanib, qolgan mablag' hisobingizga qaytariladi.",
+      a: "Minimal depozit 5 000 soum. {t.statsBanner[2].label} qaytarilgandan so'ng foydalanilgan vaqt uchun to'lov hisoblanib, qolgan mablag' hisobingizga qaytariladi.",
     },
     {
-      q: "Har qanday kabelni ishlatish mumkinmi?",
-      a: "Ha! Har bir powerbankda Lightning (iPhone), Type-C va Micro-USB kabellar mavjud. Barcha zamonaviy telefonlar bilan mos keladi.",
+      q: t.faq.questions[2].q,
+      a: t.faq.questions[2].a,
     },
     {
-      q: "Powerbankni qaerga qaytarish kerak?",
-      a: "Istalgan ZIVVO stansiyasiga qaytaring — xuddi o'sha joyda bo'lishi shart emas. Ilovada barcha ochiq stansiyalarni ko'rishingiz mumkin.",
+      q: "{t.statsBanner[2].label}ni qaerga qaytarish kerak?",
+      a: "Istalgan ZIVVO stansiyasiga qaytaring — xuddi o'sha joyda bo'lishi shart emas. {t.app.badge}da barcha ochiq stansiyalarni ko'rishingiz mumkin.",
     },
     {
-      q: "Narx qanday hisoblanadi?",
-      a: "Standart tarif: 500 soum/soat. Birinchi 15 daqiqa bepul. Oy oxirigacha cheksiz zaryadlash uchun Pro Abonement xarid qiling.",
+      q: t.faq.questions[4].q,
+      a: t.faq.questions[4].a,
     },
   ];
 
@@ -1217,15 +1225,15 @@ const FAQ = ({ darkMode }) => {
               border: "1px solid rgba(106,13,173,0.2)",
             }}
           >
-            Savollar
+            {t.faq.badge}
           </span>
           <h2
             className={`text-4xl md:text-5xl font-black mt-4 ${darkMode ? "text-white" : "text-gray-900"}`}
             style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
           >
-            TASHVISHLARNI
+            {t.faq.title1}
             <br />
-            YECHIB BERNAMIZ
+            {t.faq.title2}
           </h2>
         </div>
 
@@ -1277,7 +1285,9 @@ const FAQ = ({ darkMode }) => {
 };
 
 // ─── CTA Section ──────────────────────────────────────────────────────────────
-const CTA = () => (
+const CTA = () => {
+  const { t } = useLang();
+  return (
   <section
     className="py-24 relative overflow-hidden"
     style={{ background: "#54FB54" }}
@@ -1298,10 +1308,10 @@ const CTA = () => (
         className="text-4xl md:text-6xl font-black text-[#1a0035] mb-4"
         style={{ fontFamily: "'Bebas Neue', Impact, sans-serif" }}
       >
-        HOZIROQ BOSHLANG
+        {t.cta.title}
       </h2>
       <p className="text-xl text-[#1a0035]/70 mb-10 max-w-xl mx-auto">
-        Birinchi 15 daqiqa bepul. Ro'yxatdan o'tish — 30 soniya.
+        {t.cta.subtitle}
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <a
@@ -1313,7 +1323,7 @@ const CTA = () => (
             boxShadow: "0 8px 30px rgba(106,13,173,0.4)",
           }}
         >
-          Ilovani yuklab olish
+          {t.app.badge}ni yuklab olish
         </a>
         <a
           href="#"
@@ -1324,15 +1334,18 @@ const CTA = () => (
             border: "2px solid rgba(106,13,173,0.3)",
           }}
         >
-          Telegram bot
+          {t.cta.bot}
         </a>
       </div>
     </div>
   </section>
-);
+  );
+};
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
-const Footer = ({ darkMode }) => (
+const Footer = ({ darkMode }) => {
+  const { t } = useLang();
+  return (
   <footer
     className={`py-16 ${darkMode ? "bg-gray-900 border-t border-gray-800" : "bg-[#1a0035]"}`}
   >
@@ -1341,7 +1354,7 @@ const Footer = ({ darkMode }) => (
         <div>
           <ZivvoWordmark />
           <p className="text-white/40 text-sm mt-4 leading-relaxed">
-            O'zbekistondagi eng katta powerbank ijarasi tarmog'i.
+            {t.footer.desc}
           </p>
           <div className="flex gap-3 mt-5">
             {[<MessageCircle size={18} />, <Camera size={18} />, <Send size={18} />, <Video size={18} />].map((icon, idx) => (
@@ -1364,28 +1377,18 @@ const Footer = ({ darkMode }) => (
             title: "Xizmatlar",
             links: [
               "Qanday ishlaydi",
-              "Stansiyalar xaritasi",
-              "Narxlar",
+              "{t.statsBanner[0].label} xaritasi",
+              "{t.pricing.badge}",
               "Korporativ",
             ],
           },
           {
-            title: "Kompaniya",
-            links: [
-              "Biz haqimizda",
-              "Hamkorlik",
-              "Yangiliklar",
-              "Ish o'rinlari",
-            ],
+            title: t.footer.company,
+            links: t.footer.companyLinks,
           },
           {
-            title: "Aloqa",
-            links: [
-              "+998 88 551-22-22",
-              "info@zivvo.uz",
-              "www.zivvo.uz",
-              "@zivvobot",
-            ],
+            title: t.footer.contact,
+            links: t.footer.contactLinks,
           },
         ].map(({ title, links }) => (
           <div key={title}>
@@ -1409,10 +1412,10 @@ const Footer = ({ darkMode }) => (
       </div>
       <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-white/30 text-xs">
-          © 2025 ZIVVO. Barcha huquqlar himoyalangan.
+          {t.footer.copyright}
         </div>
         <div className="flex gap-6">
-          {["Maxfiylik siyosati", "Foydalanish shartlari"].map((t) => (
+          {[t.footer.privacy, t.footer.terms].map((t) => (
             <a
               key={t}
               href="#"
@@ -1425,31 +1428,36 @@ const Footer = ({ darkMode }) => (
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
+  const [lang, setLang] = useState("uz");
+  const t = translations[lang] || translations.uz;
 
   return (
-    <div className={darkMode ? "dark" : ""}>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-        rel="stylesheet"
-      />
-      <Nav darkMode={darkMode} setDarkMode={setDarkMode} />
-      <main>
-        <Hero />
-        <HowItWorks darkMode={darkMode} />
-        <Features darkMode={darkMode} />
-        <StatsBanner />
-        <MapSection darkMode={darkMode} />
-        <Pricing darkMode={darkMode} />
-        <AppDownload darkMode={darkMode} />
-        <FAQ darkMode={darkMode} />
-        <CTA />
-      </main>
-      <Footer darkMode={darkMode} />
-    </div>
+    <LangContext.Provider value={{ lang, setLang, t }}>
+      <div className={darkMode ? "dark" : ""}>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+          rel="stylesheet"
+        />
+        <Nav darkMode={darkMode} setDarkMode={setDarkMode} />
+        <main>
+          <Hero />
+          <HowItWorks darkMode={darkMode} />
+          <Features darkMode={darkMode} />
+          <StatsBanner />
+          <MapSection darkMode={darkMode} />
+          <Pricing darkMode={darkMode} />
+          <AppDownload darkMode={darkMode} />
+          <FAQ darkMode={darkMode} />
+          <CTA />
+        </main>
+        <Footer darkMode={darkMode} />
+      </div>
+    </LangContext.Provider>
   );
 }
